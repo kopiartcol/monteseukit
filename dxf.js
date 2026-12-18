@@ -1,8 +1,10 @@
 // Arquivo de corte para o Silhouette Studio: um DXF (R12, em milímetros) por folha, todos dentro de um .zip.
 (function (root) {
   const A4 = { w: 210, h: 297 };
-  const ORIGEM = { x: 11.69, y: 21.08 };   // canto superior esquerdo da área útil na folha (mm)
-  const RAIO = { G: 2, M: 2, P: 2, PP: 2, L: 0 }; // raio dos cantos em mm (lápis é retangular)
+  const ORIGEM = { x: 10, y: 21 };         // canto superior esquerdo da área útil 190 x 255 mm, centralizada na A4
+  const RAIO = { G: 2, M: 2, P: 2, PP: 2, L: 0 }; // raio dos cantos em mm (lápis é retangular; oval é elipse)
+  const OVAIS = { O: true };
+  const SEG_OVAL = 72;                      // pontos no contorno do oval
   const SEG = 10;                          // segmentos por canto arredondado
 
   const n = v => (Math.round(v * 10000) / 10000).toFixed(4);
@@ -17,6 +19,15 @@
         const a = (a0 + 90 * i / SEG) * Math.PI / 180;
         pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]);
       }
+    return pts;
+  }
+
+  function elipse(x, y, w, h) {
+    const pts = [];
+    for (let i = 0; i < SEG_OVAL; i++) {
+      const a = 2 * Math.PI * i / SEG_OVAL;
+      pts.push([x + w / 2 + (w / 2) * Math.cos(a), y + h / 2 + (h / 2) * Math.sin(a)]);
+    }
     return pts;
   }
 
@@ -35,7 +46,8 @@
       // Por isso a folha fica em y negativo: o topo da etiqueta vai em -(distância até o topo da página).
       const y = -(ORIGEM.y + it.y / 100) - h;
       L.push('0', 'POLYLINE', '8', 'CORTE_' + it.id, '66', '1', '10', '0.0', '20', '0.0', '30', '0.0', '70', '1');
-      for (const [px, py] of contorno(x, y, w, h, Math.min(RAIO[it.id] || 0, w / 2, h / 2)))
+      const pts = OVAIS[it.id] ? elipse(x, y, w, h) : contorno(x, y, w, h, Math.min(RAIO[it.id] || 0, w / 2, h / 2));
+      for (const [px, py] of pts)
         L.push('0', 'VERTEX', '8', 'CORTE_' + it.id, '10', n(px), '20', n(py), '30', '0.0');
       L.push('0', 'SEQEND', '8', 'CORTE_' + it.id);
     }

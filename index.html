@@ -12,7 +12,7 @@
   --bg:light-dark(#eef3f1,#0a1f2c);--panel:light-dark(#ffffff,#10293a);--ink:light-dark(#0d2433,#e9f1f4);--mute:light-dark(#506573,#9db3bf);
   --line:light-dark(#d5e0e3,#24435a);--navy:#0b3550;--verde:#7ccc4a;--verde-esc:light-dark(#2f7d16,#9be06c);--erro:light-dark(#b3261e,#ff8a80);
   --folha:#ffffff;--area:#f3f7f9;
-  --G:#0d3b57;--M:#1f5b2e;--P:#86cf55;--L:#f5862a;--PP:#2190df}
+  --G:#0d3b57;--M:#1f5b2e;--P:#86cf55;--L:#f5862a;--PP:#2190df;--O:#8e4fc9}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -83,7 +83,7 @@ figcaption b{color:var(--ink)}
 .itens{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
 .itens li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
 .itens li b{font-family:Montserrat,sans-serif;font-size:15px}
-.itens li span{float:right;font-weight:600}
+.itens li .preco{float:right;font-weight:600}
 .total{display:flex;justify-content:space-between;font:800 20px Montserrat,sans-serif;margin:6px 0 4px}
 .pix{border:2px solid var(--verde);border-radius:14px;padding:14px;margin-top:14px;text-align:center}
 .pix h3{margin:0 0 8px}
@@ -92,6 +92,9 @@ figcaption b{color:var(--ink)}
 .pix textarea{width:100%;height:76px;resize:none;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.35 ui-monospace,monospace;background:var(--bg);color:var(--ink);word-break:break-all}
 .pix p{font-size:13px;color:var(--mute);margin:8px 0 0}
 .passos{font-size:14px;padding-left:20px;margin:14px 0 0}
+.conferi{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px;border-radius:12px;background:light-dark(#fff6dc,#3a3112);border:2px solid light-dark(#f1c84b,#8a6d1c);cursor:pointer;font-size:14px;line-height:1.45}
+.conferi input{width:24px;height:24px;flex:none;margin:0;accent-color:#2f7d16}
+.itens li .tema{display:inline-block;margin-top:4px;padding:2px 10px;border-radius:999px;background:light-dark(#e8eef1,#1f3a4d);font-weight:600}
 #fim code{font-size:15px;background:var(--bg);padding:2px 8px;border-radius:6px}
 
 .graf-wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 24px}
@@ -160,7 +163,7 @@ figcaption b{color:var(--ink)}
     <h2 id="tituloFolhas">Folhas do kit</h2>
     <div class="aviso" id="aviso"></div>
     <div class="folhas" id="folhas"></div>
-    <p class="nota">Cada linha tem um tamanho só, e o espaço entre as etiquetas se ajusta para ocupar a largura da folha.</p>
+    <p class="nota">Cada linha tem um tamanho só, com o mesmo espaçamento usado no corte da Silhouette.</p>
 
   </section>
 </main>
@@ -170,7 +173,7 @@ figcaption b{color:var(--ink)}
     <summary>Área da gráfica: arquivo de corte</summary>
     <p>Cole o código do kit que chegou pelo WhatsApp para remontar as folhas. O arquivo de corte traz um DXF por folha (em mm, A4), com as linhas de corte já centralizadas na área das marcas de registro.</p>
     <div class="acoes">
-      <input id="codigo" autocomplete="off" spellcheck="false" placeholder="Ex.: G2-M6-P4-L12-PP1" aria-label="Código do kit">
+      <input id="codigo" autocomplete="off" spellcheck="false" placeholder="Ex.: G2-M6-P4-PP5-L12-O5" aria-label="Código do kit">
       <button class="sec" id="abrirCod" type="button">Abrir kit</button>
     </div>
     <div class="acoes">
@@ -194,6 +197,9 @@ figcaption b{color:var(--ink)}
     <ul class="itens" id="fimLista"></ul>
     <div class="total"><span>Total</span><span id="fimTotal"></span></div>
 
+    <label class="conferi"><input type="checkbox" id="conferi"><span id="aceiteTxt"></span></label>
+
+    <div id="aposConferir" hidden>
     <div class="pix" id="pixBox">
       <h3>Pague com Pix</h3>
       <div class="qr" id="pixQr"></div>
@@ -212,6 +218,9 @@ figcaption b{color:var(--ink)}
     </ol>
     <div class="acoes">
       <a class="prim" id="whats" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
+    </div>
+    </div>
+    <div class="acoes">
       <button class="sec" id="copiar" type="button">Copiar pedido</button>
       <button class="sec" id="voltar" type="button">Voltar</button>
     </div>
@@ -299,7 +308,7 @@ function app() {
   const maxW = Math.max(...TIPOS.map(t => t.w));
   $('tipos').innerHTML = TIPOS.map(t => `
     <div class="tipo">
-      <div class="amostra"><span style="width:${Math.round(t.w / maxW * 60)}px;height:${Math.round(t.h / maxW * 60)}px;background:var(--${t.id})">${t.id}</span></div>
+      <div class="amostra"><span style="width:${Math.round(t.w / maxW * 60)}px;height:${Math.round(t.h / maxW * 60)}px;background:var(--${t.id});${t.id === 'O' ? 'border-radius:50%;' : ''}">${t.id}</span></div>
       <div><b>${t.nome}</b><small>${cm(t.w)} × ${cm(t.h)} cm · ${t.uso}</small></div>
       <div class="passo">
         <button type="button" data-d="-1" data-t="${t.id}" aria-label="Menos ${t.nome}">−</button>
@@ -426,13 +435,16 @@ function app() {
   }
 
   // ----- desenho da folha A4 (210 x 297 mm), área útil a partir de 11,69 / 21,08 mm -----
-  const OX = 1169, OY = 2108;
+  const OX = 1000, OY = 2100;   // área útil 190 x 255 mm a partir de 10 / 21 mm
   function folhaSVG(itens) {
     const marca = 'stroke="#1b1b1b" stroke-width="100" fill="none"';
     const etq = itens.map(it => {
       const r = it.id === 'L' ? 80 : 250;
       const fs = Math.min(it.w, it.h) * 0.42;
-      return `<rect x="${OX + it.x}" y="${OY + it.y}" width="${it.w}" height="${it.h}" rx="${r}" fill="var(--${it.id})"/>` +
+      const forma = it.id === 'O'
+        ? `<ellipse cx="${OX + it.x + it.w / 2}" cy="${OY + it.y + it.h / 2}" rx="${it.w / 2}" ry="${it.h / 2}" fill="var(--O)"/>`
+        : `<rect x="${OX + it.x}" y="${OY + it.y}" width="${it.w}" height="${it.h}" rx="${r}" fill="var(--${it.id})"/>`;
+      return forma +
         `<text x="${OX + it.x + it.w / 2}" y="${OY + it.y + it.h / 2}" font-size="${fs}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,sans-serif" font-weight="700">${it.id}</text>`;
     }).join('');
     return `<svg viewBox="0 0 21000 29700" role="img" aria-label="Folha com ${itens.length} etiquetas">
@@ -444,7 +456,7 @@ function app() {
       ${etq}</svg>`;
   }
 
-  function nomes(id, n) { const t = POR_ID[id]; return `${n} ${n === 1 ? t.nome.toLowerCase() : (t.id === 'L' ? 'de lápis' : t.nome.toLowerCase() + 's')}`; }
+  function nomes(id, n) { const t = POR_ID[id]; return `${n} ${n === 1 ? t.nome.toLowerCase() : (t.id === 'L' ? 'de lápis' : t.id === 'O' ? 'ovais' : t.nome.toLowerCase() + 's')}`; }
 
   // O que falta em cada kit para poder fechar o pedido.
   function faltas(i) {
@@ -587,7 +599,8 @@ function app() {
         `Código do kit: ${d.codigo}`,
         `Arquivo de corte: ${LINK_PAGINA}#kit-${d.codigo}`, '');
     });
-    linhas.push(`*Total: ${real(tot)}*`);
+    linhas.push(`*Total: ${real(tot)}*`, '');
+    if (pedido.confirmadoEm) linhas.push(`✅ ${aceite()} (confirmado em ${new Date(pedido.confirmadoEm).toLocaleString('pt-BR')})`, '');
     linhas.push(PIX_CHAVE.trim() ? 'Pagamento: Pix (segue o comprovante).' : 'Pagamento: combinar.');
     return linhas.join('\n');
   }
@@ -614,12 +627,15 @@ function app() {
       }
     }
     const ass = assinatura();
-    if (!pedido || pedido.assinatura !== ass) pedido = {numero: numeroNovo(), assinatura: ass, salvo: false};
+    if (!pedido || pedido.assinatura !== ass) pedido = {numero: numeroNovo(), assinatura: ass, salvo: false, confirmadoEm: null};
+    $('aceiteTxt').innerHTML = esc(aceite()).replace('tema', '<b>tema</b>');
+    $('conferi').checked = !!pedido.confirmadoEm;
+    $('aposConferir').hidden = !pedido.confirmadoEm;
 
     const ds = detalhes(), tot = totalPedido();
     $('fimNum').textContent = pedido.numero;
-    $('fimLista').innerHTML = ds.map((d, i) => `<li><span>${real(d.valor)}</span><b>Kit ${i + 1}: ${esc(d.aluno)}</b><br>
-      ${esc(d.serie)} · Turma ${esc(d.turma)} · Tema: ${esc(d.tema)}<br>
+    $('fimLista').innerHTML = ds.map((d, i) => `<li><span class="preco">${real(d.valor)}</span><b>Kit ${i + 1}: ${esc(d.aluno)}</b><br>
+      ${esc(d.serie)} · Turma ${esc(d.turma)}<br><span class="tema">Tema: ${esc(d.tema)}</span><br>
       ${TIPOS.filter(t => d.qtd[t.id]).map(t => nomes(t.id, d.qtd[t.id])).join(', ')} · ${d.folhas} ${d.folhas === 1 ? 'folha' : 'folhas'}</li>`).join('');
     $('fimTotal').textContent = real(tot);
 
@@ -638,6 +654,23 @@ function app() {
     $('mini').hidden = true;
     $('fimTit').focus();
   };
+
+  // ----- conferência: o cliente confirma os dados antes de pagar; fica registrado no Supabase e na mensagem -----
+  function aceite() {
+    return kits.length > 1
+      ? 'Conferi nome, série, turma, tema e quantidades de cada kit e confirmo que estão corretos para produção.'
+      : 'Conferi nome, série, turma, tema e quantidades do kit e confirmo que estão corretos para produção.';
+  }
+  $('conferi').addEventListener('change', () => {
+    if (!pedido) return;
+    if ($('conferi').checked) {
+      if (!pedido.confirmadoEm) pedido.confirmadoEm = new Date().toISOString();
+      registrarPedido();
+    }
+    $('aposConferir').hidden = !$('conferi').checked;
+    $('whats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
+    if ($('conferi').checked) $('aposConferir').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  });
   $('fimTit').tabIndex = -1;
 
   async function copiarTexto(txt, ok) {
@@ -650,8 +683,9 @@ function app() {
   $('fim').addEventListener('click', e => { if (e.target.id === 'fim') $('fim').hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('fim').hidden = true; });
 
-  // Grava o pedido no Supabase quando a pessoa envia pelo WhatsApp (uma vez por número de pedido).
-  $('whats').addEventListener('click', () => {
+  // Grava o pedido no Supabase no momento em que o cliente confirma os dados (uma vez por número de pedido).
+  // O site só tem permissão de INSERIR: ninguém consegue alterar ou apagar o registro pelo site.
+  function registrarPedido() {
     if (!sb || !pedido || pedido.salvo) return;
     pedido.salvo = true;
     const ds = detalhes(), tot = totalPedido(), q = zero();
@@ -663,9 +697,13 @@ function app() {
       folhas: ds.reduce((s, d) => s + d.folhas, 0),
       valor: tot,
       total: tot,
-      kits: ds
+      kits: ds,
+      confirmado_em: pedido.confirmadoEm,
+      aceite: aceite(),
+      navegador: navigator.userAgent.slice(0, 300)
     }).then(r => { if (r.error) { pedido.salvo = false; console.warn('Supabase:', r.error.message); } }, () => { pedido.salvo = false; });
-  });
+  }
+  $('whats').addEventListener('click', registrarPedido);
 
   // ----- área da gráfica: código do kit e arquivo de corte -----
   function lerCodigo(txt) {
@@ -673,7 +711,7 @@ function app() {
     const partes = txt.toUpperCase().replace(/\s+/g, '').split(/[-,;]+/).filter(Boolean);
     if (!partes.length) return null;
     for (const p of partes) {
-      const m = /^(PP|G|M|P|L)(\d{1,3})$/.exec(p);
+      const m = /^(PP|G|M|P|L|O)(\d{1,3})$/.exec(p);
       if (!m) return null;
       q[m[1]] += Number(m[2]);
     }
@@ -681,7 +719,7 @@ function app() {
   }
   $('abrirCod').onclick = () => {
     const q = lerCodigo($('codigo').value);
-    if (!q) { $('msgCorte').textContent = 'Código inválido. Use o formato G2-M6-P4-L12-PP1.'; return; }
+    if (!q) { $('msgCorte').textContent = 'Código inválido. Use o formato G2-M6-P4-PP5-L12-O5.'; return; }
     mudar(q);
     $('msgCorte').textContent = res.completo ? 'Kit carregado.' : 'Kit carregado, mas as folhas não estão completas.';
   };
