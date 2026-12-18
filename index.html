@@ -94,10 +94,22 @@ figcaption b{color:var(--ink)}
 .passos{font-size:14px;padding-left:20px;margin:14px 0 0}
 #fim code{font-size:15px;background:var(--bg);padding:2px 8px;border-radius:6px}
 
-#grafica{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+.graf-wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 24px}
+#grafica{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 #grafica summary{cursor:pointer;font:700 16px Montserrat,sans-serif;min-height:44px;display:flex;align-items:center}
 #grafica p{font-size:14px;color:var(--mute)}
 #codigo{flex:1;min-width:180px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:500 16px Poppins,sans-serif;background:var(--bg);color:var(--ink);text-transform:uppercase}
+
+/* prévia sempre visível */
+@media(min-width:821px){
+  .painel{position:sticky;top:12px;align-self:start;max-height:calc(100vh - var(--barra,80px) - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+  .painel figure svg{max-height:calc(100vh - var(--barra,80px) - 250px);width:auto;max-width:100%;margin:0 auto}
+  .painel .folhas{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+  #mini{display:none!important}
+}
+#mini{position:fixed;right:12px;bottom:calc(var(--barra,80px) + 12px);z-index:6;width:92px;padding:6px 6px 4px;border:0;border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer;font:600 11px Poppins,sans-serif;text-align:center}
+#mini[hidden]{display:none}
+#mini svg{display:block;width:100%;height:auto;border-radius:2px;margin-bottom:3px}
 @media(prefers-reduced-motion:no-preference){.tipo,.aviso,.aba{transition:background .2s}}
 </style>
 </head>
@@ -144,26 +156,31 @@ figcaption b{color:var(--ink)}
     </div>
   </section>
 
-  <section>
+  <section class="painel" id="painel">
     <h2 id="tituloFolhas">Folhas do kit</h2>
     <div class="aviso" id="aviso"></div>
     <div class="folhas" id="folhas"></div>
     <p class="nota">Cada linha tem um tamanho só, e o espaço entre as etiquetas se ajusta para ocupar a largura da folha.</p>
 
-    <details id="grafica">
-      <summary>Área da gráfica: arquivo de corte</summary>
-      <p>Cole o código do kit que chegou pelo WhatsApp para remontar as folhas. O arquivo de corte traz um DXF por folha (em mm, A4), com as linhas de corte já centralizadas na área das marcas de registro.</p>
-      <div class="acoes">
-        <input id="codigo" autocomplete="off" spellcheck="false" placeholder="Ex.: G2-M6-P4-L12-PP1" aria-label="Código do kit">
-        <button class="sec" id="abrirCod" type="button">Abrir kit</button>
-      </div>
-      <div class="acoes">
-        <button class="prim" id="baixar" type="button">Baixar arquivo de corte (.zip)</button>
-      </div>
-      <p class="nota" id="msgCorte" aria-live="polite"></p>
-    </details>
   </section>
 </main>
+
+<div class="graf-wrap">
+  <details id="grafica">
+    <summary>Área da gráfica: arquivo de corte</summary>
+    <p>Cole o código do kit que chegou pelo WhatsApp para remontar as folhas. O arquivo de corte traz um DXF por folha (em mm, A4), com as linhas de corte já centralizadas na área das marcas de registro.</p>
+    <div class="acoes">
+      <input id="codigo" autocomplete="off" spellcheck="false" placeholder="Ex.: G2-M6-P4-L12-PP1" aria-label="Código do kit">
+      <button class="sec" id="abrirCod" type="button">Abrir kit</button>
+    </div>
+    <div class="acoes">
+      <button class="prim" id="baixar" type="button">Baixar arquivo de corte (.zip)</button>
+    </div>
+    <p class="nota" id="msgCorte" aria-live="polite"></p>
+  </details>
+</div>
+
+<button type="button" id="mini" hidden aria-label="Ver as folhas"></button>
 
 <div class="barra">
   <div><b id="resumo">1 kit</b><small id="valor">Total: a definir</small></div>
@@ -488,8 +505,27 @@ function app() {
     const cod = $('codigo');
     if (document.activeElement !== cod) cod.value = codigoDe(qtd);
 
+    atualizarMini();
     salvarLocal();
   }
+
+
+  // ----- prévia sempre visível: no celular, miniatura da folha quando as folhas saem da tela -----
+  let folhasVisiveis = true;
+  function atualizarMini() {
+    const m = $('mini');
+    const fs = res && res.folhas.length ? res.folhas : [[]];
+    const i = fs.length - 1;
+    m.innerHTML = folhaSVG(fs[i]) + `Folha ${i + 1}${fs.length > 1 ? ' de ' + fs.length : ''}`;
+    m.hidden = folhasVisiveis || !$('fim').hidden;
+  }
+  try {
+    new IntersectionObserver(es => { folhasVisiveis = es.some(e => e.isIntersecting); atualizarMini(); }, {threshold: 0.15}).observe($('folhas'));
+  } catch (e) {}
+  $('mini').onclick = () => $('painel').scrollIntoView({behavior: 'smooth', block: 'start'});
+  const medirBarra = () => document.documentElement.style.setProperty('--barra', document.querySelector('.barra').offsetHeight + 'px');
+  medirBarra();
+  try { new ResizeObserver(medirBarra).observe(document.querySelector('.barra')); } catch (e) { addEventListener('resize', medirBarra); }
 
   function salvarLocal() {
     try { localStorage.setItem('kit-etiquetas-v2', JSON.stringify({kits, ativo})); } catch (e) {}
@@ -599,6 +635,7 @@ function app() {
     $('whats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
     $('copiado').textContent = '';
     $('fim').hidden = false;
+    $('mini').hidden = true;
     $('fimTit').focus();
   };
   $('fimTit').tabIndex = -1;
@@ -609,7 +646,7 @@ function app() {
   }
   $('copiarPix').onclick = () => { $('pixCod').select(); copiarTexto($('pixCod').value, 'Código Pix copiado. Cole no app do banco, em Pix copia e cola.'); };
   $('copiar').onclick = () => copiarTexto(mensagem(), 'Pedido copiado.');
-  $('voltar').onclick = () => { $('fim').hidden = true; $('finalizar').focus(); };
+  $('voltar').onclick = () => { $('fim').hidden = true; atualizarMini(); $('finalizar').focus(); };
   $('fim').addEventListener('click', e => { if (e.target.id === 'fim') $('fim').hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('fim').hidden = true; });
 
