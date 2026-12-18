@@ -4,30 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Monte seu kit de etiquetas</title>
-<meta name="claude:search" content="Configurador de kit de etiquetas escolares personalizadas. A pessoa escolhe quantas etiquetas quer de cada tamanho (grande, média, pequena, lápis e mini) e vê as folhas A4 se montando na hora, com aviso do que ainda cabe. O pedido só fecha quando as folhas estão completas e é enviado pelo WhatsApp. A gráfica cola o código do kit e baixa o arquivo de corte em DXF para o Silhouette Studio. Lembra um carrinho de loja com prévia de impressão.">
+<meta name="claude:search" content="Configurador de kits de etiquetas escolares personalizadas. A pessoa monta um kit por filho, com nome do aluno, série, turma e tema do catálogo, escolhe quantas etiquetas quer de cada tamanho e vê as folhas A4 se montando na hora. No fim aparece um QR code Pix com o valor total e o pedido é enviado pelo WhatsApp. A gráfica cola o código do kit e baixa o arquivo de corte em DXF para o Silhouette Studio. Lembra um carrinho de loja com prévia de impressão.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
   --bg:light-dark(#eef3f1,#0a1f2c);--panel:light-dark(#ffffff,#10293a);--ink:light-dark(#0d2433,#e9f1f4);--mute:light-dark(#506573,#9db3bf);
-  --line:light-dark(#d5e0e3,#24435a);--navy:#0b3550;--verde:#7ccc4a;--verde-esc:light-dark(#2f7d16,#9be06c);
+  --line:light-dark(#d5e0e3,#24435a);--navy:#0b3550;--verde:#7ccc4a;--verde-esc:light-dark(#2f7d16,#9be06c);--erro:light-dark(#b3261e,#ff8a80);
   --folha:#ffffff;--area:#f3f7f9;
   --G:#0d3b57;--M:#1f5b2e;--P:#86cf55;--L:#f5862a;--PP:#2190df}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2{font-family:Montserrat,Poppins,sans-serif;line-height:1.05;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:Montserrat,Poppins,sans-serif;line-height:1.05;margin:0}
 header{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 30px}
 header h1{font-size:clamp(30px,5vw,46px);font-weight:800}
 header p{margin:10px 0 0;max-width:62ch;color:#cfe0e8}
 main{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto;padding:24px max(4vw,16px)}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
 h2{font-size:22px;font-weight:800;margin-bottom:12px}
+h3{font-size:17px;font-weight:800;margin:20px 0 10px}
+
+/* abas dos kits */
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.aba{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:600 14px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}
+.aba span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:16ch}
+.aba[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.aba i{width:10px;height:10px;border-radius:50%;background:#c9d6dc;flex:none}
+.aba i.ok{background:var(--verde)}
+.aba.nova{border-style:dashed;color:var(--verde-esc)}
+
+/* dados do aluno */
+.dados{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+.campo label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.campo input,.campo select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:500 16px Poppins,sans-serif;background:var(--bg);color:var(--ink)}
+.campo.erro input,.campo.erro select{border-color:var(--erro);border-width:2px}
+.duas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.dica{font-size:13px;color:var(--mute);margin-top:4px}
+.remover{justify-self:start;background:none;border:0;color:var(--erro);font:500 14px Poppins,sans-serif;cursor:pointer;min-height:40px;padding:0}
+
 .tipos{display:grid;gap:10px}
 .tipo{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center}
 .amostra{display:flex;align-items:center;justify-content:center;height:52px}
-.amostra span{display:block;border-radius:4px;color:#fff;font:700 11px Montserrat,sans-serif;display:flex;align-items:center;justify-content:center}
+.amostra span{border-radius:4px;color:#fff;font:700 11px Montserrat,sans-serif;display:flex;align-items:center;justify-content:center}
 .tipo b{font-family:Montserrat,sans-serif;font-size:17px}
 .tipo small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
 .passo{display:flex;align-items:center;gap:4px}
@@ -35,7 +55,7 @@ h2{font-size:22px;font-weight:800;margin-bottom:12px}
 .passo input{width:56px;height:44px;text-align:center;font:600 18px Poppins,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
 .cabe{grid-column:2/4;justify-self:start;border:0;background:light-dark(#e3f4d8,#1d3d22);color:var(--verde-esc);font:600 14px Poppins,sans-serif;border-radius:999px;padding:0 14px;min-height:36px;cursor:pointer}
 .cabe[hidden]{display:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--verde);outline-offset:2px}
 .acoes{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
 .sec{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:10px;min-height:44px;padding:0 16px;font:500 15px Poppins,sans-serif;cursor:pointer}
 .sec:disabled{opacity:.45;cursor:default}
@@ -52,42 +72,83 @@ figcaption b{color:var(--ink)}
 .barra div{flex:1;min-width:160px;line-height:1.3}
 .barra b{font-family:Montserrat,sans-serif;font-size:20px}
 .barra small{display:block;color:#cfe0e8;font-size:13px}
-.prim{background:var(--verde);color:#0b2a12;border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.prim{background:var(--verde);color:#0b2a12;border:0;border-radius:12px;min-height:48px;padding:0 22px;font:700 16px Montserrat,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 .prim:disabled{background:#3d5f73;color:#a9bfca;cursor:default}
+
+/* janela do pedido */
 #fim{position:fixed;inset:0;background:rgba(4,18,28,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
 #fim[hidden]{display:none}
-#fim>div{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px;width:100%;max-width:480px;max-height:90%;overflow:auto}
-#fim ul{padding-left:20px;margin:10px 0}
-#fim code{font-size:15px;background:var(--bg);padding:2px 8px;border-radius:6px}
+#fim>div{background:var(--panel);color:var(--ink);border-radius:18px;padding:22px;width:100%;max-width:520px;max-height:92%;overflow:auto}
 @media(min-width:821px){#fim{align-items:center}}
+.itens{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.itens li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45}
+.itens li b{font-family:Montserrat,sans-serif;font-size:15px}
+.itens li span{float:right;font-weight:600}
+.total{display:flex;justify-content:space-between;font:800 20px Montserrat,sans-serif;margin:6px 0 4px}
+.pix{border:2px solid var(--verde);border-radius:14px;padding:14px;margin-top:14px;text-align:center}
+.pix h3{margin:0 0 8px}
+.qr{background:#fff;border-radius:10px;padding:10px;width:min(240px,100%);margin:0 auto}
+.qr svg{display:block;width:100%;height:auto}
+.pix textarea{width:100%;height:76px;resize:none;margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:8px;font:12px/1.35 ui-monospace,monospace;background:var(--bg);color:var(--ink);word-break:break-all}
+.pix p{font-size:13px;color:var(--mute);margin:8px 0 0}
+.passos{font-size:14px;padding-left:20px;margin:14px 0 0}
+#fim code{font-size:15px;background:var(--bg);padding:2px 8px;border-radius:6px}
+
 #grafica{margin-top:24px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px}
 #grafica summary{cursor:pointer;font:700 16px Montserrat,sans-serif;min-height:44px;display:flex;align-items:center}
 #grafica p{font-size:14px;color:var(--mute)}
 #codigo{flex:1;min-width:180px;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:500 16px Poppins,sans-serif;background:var(--bg);color:var(--ink);text-transform:uppercase}
-@media(prefers-reduced-motion:no-preference){.tipo,.aviso{transition:background .2s}}
+@media(prefers-reduced-motion:no-preference){.tipo,.aviso,.aba{transition:background .2s}}
 </style>
 </head>
 <body>
 <header>
   <h1>Monte seu kit de etiquetas</h1>
-  <p>Escolha quantas etiquetas quer de cada tamanho. As folhas se montam ao lado. O kit fecha quando a folha estiver completa, sem espaço desperdiçado.</p>
+  <p>Monte um kit para cada filho: preencha os dados do aluno, escolha o tema e quantas etiquetas quer de cada tamanho. As folhas se montam ao lado. No final você paga pelo Pix e envia o pedido.</p>
 </header>
 
 <main>
   <section>
-    <h2>Tamanhos</h2>
+    <h2>Kits do pedido</h2>
+    <div class="abas" id="abas" role="tablist" aria-label="Kits do pedido"></div>
+
+    <div class="dados" id="dados">
+      <div class="campo" id="f-aluno">
+        <label for="aluno">Nome completo do aluno</label>
+        <input id="aluno" autocomplete="off" maxlength="60" placeholder="Ex.: Maria Eduarda Souza">
+      </div>
+      <div class="duas">
+        <div class="campo" id="f-serie">
+          <label for="serie">Série / ano</label>
+          <input id="serie" list="series" autocomplete="off" maxlength="30" placeholder="Ex.: 3º ano">
+        </div>
+        <div class="campo" id="f-turma">
+          <label for="turma">Turma</label>
+          <input id="turma" autocomplete="off" maxlength="20" placeholder="Ex.: B">
+        </div>
+      </div>
+      <div class="campo" id="f-tema">
+        <label for="tema">Tema do catálogo</label>
+        <select id="tema"><option value="">Carregando o catálogo…</option></select>
+        <p class="dica" id="temaDica">Escolha o mesmo nome que aparece no catálogo.</p>
+      </div>
+      <button class="remover" id="remover" type="button" hidden>Remover este kit</button>
+    </div>
+    <datalist id="series"></datalist>
+
+    <h3>Tamanhos</h3>
     <div class="tipos" id="tipos"></div>
     <div class="acoes">
       <button class="sec" id="desfazer" type="button" disabled>Desfazer</button>
-      <button class="sec" id="limpar" type="button">Limpar tudo</button>
+      <button class="sec" id="limpar" type="button">Limpar etiquetas</button>
     </div>
   </section>
 
   <section>
-    <h2>Suas folhas</h2>
+    <h2 id="tituloFolhas">Folhas do kit</h2>
     <div class="aviso" id="aviso"></div>
     <div class="folhas" id="folhas"></div>
-    <p class="nota">Com tamanhos misturados a folha nunca fica 100% coberta: ela está completa quando não cabe mais nenhuma etiqueta.</p>
+    <p class="nota">Cada linha tem um tamanho só, e o espaço entre as etiquetas se ajusta para ocupar a largura da folha.</p>
 
     <details id="grafica">
       <summary>Área da gráfica: arquivo de corte</summary>
@@ -105,18 +166,35 @@ figcaption b{color:var(--ink)}
 </main>
 
 <div class="barra">
-  <div><b id="resumo">0 etiquetas</b><small id="valor">Valor: a definir</small></div>
-  <button class="prim" id="finalizar" type="button" disabled>Finalizar pedido</button>
+  <div><b id="resumo">1 kit</b><small id="valor">Total: a definir</small></div>
+  <button class="prim" id="finalizar" type="button">Finalizar pedido</button>
 </div>
 
 <div id="fim" hidden role="dialog" aria-modal="true" aria-labelledby="fimTit">
   <div>
-    <h2 id="fimTit">Seu kit</h2>
-    <ul id="fimLista"></ul>
-    <p id="fimTotal"></p>
-    <p>Código do kit: <code id="fimCod"></code></p>
+    <h2 id="fimTit">Seu pedido</h2>
+    <p style="margin:6px 0 0;font-size:14px;color:var(--mute)">Pedido nº <code id="fimNum"></code></p>
+    <ul class="itens" id="fimLista"></ul>
+    <div class="total"><span>Total</span><span id="fimTotal"></span></div>
+
+    <div class="pix" id="pixBox">
+      <h3>Pague com Pix</h3>
+      <div class="qr" id="pixQr"></div>
+      <p>Abra o app do seu banco, escolha <b>Pix → Ler QR code</b> e aponte para a imagem. No celular, use o <b>Pix copia e cola</b>:</p>
+      <textarea id="pixCod" readonly aria-label="Código Pix copia e cola"></textarea>
+      <div class="acoes" style="justify-content:center;margin-top:8px">
+        <button class="sec" id="copiarPix" type="button">Copiar código Pix</button>
+      </div>
+      <p id="pixPara"></p>
+    </div>
+    <p class="nota" id="pixFalta" hidden>O pagamento será combinado pelo WhatsApp.</p>
+
+    <ol class="passos">
+      <li>Faça o Pix com o valor total.</li>
+      <li>Toque em <b>Enviar pedido pelo WhatsApp</b> e mande o comprovante na conversa.</li>
+    </ol>
     <div class="acoes">
-      <a class="prim" id="whats" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+      <a class="prim" id="whats" href="#" target="_blank" rel="noopener">Enviar pedido pelo WhatsApp</a>
       <button class="sec" id="copiar" type="button">Copiar pedido</button>
       <button class="sec" id="voltar" type="button">Voltar</button>
     </div>
@@ -125,26 +203,30 @@ figcaption b{color:var(--ink)}
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="qrcode.js"></script>
 <script src="packer.js"></script>
 <script src="dxf.js"></script>
 <script>
 {
   // ===== Configurações da gráfica =====
-  const LINK_PAGINA = 'https://kopiartmonteseukit.vercel.app'; // endereço desta página (troque ao hospedar em outro site)
-  const WHATSAPP = '5527998242632';          // número com DDI e DDD, só dígitos. Ex.: '5511999999999'. Vazio = a pessoa escolhe o contato.
+  const LINK_PAGINA = 'https://kopiartmonteseukit.vercel.app'; // endereço do site
+  const WHATSAPP = '5527998242632';          // número com DDI e DDD, só dígitos. Vazio = a pessoa escolhe o contato.
+
+  // Pix: deixe PIX_CHAVE vazio para esconder o QR code e combinar o pagamento pelo WhatsApp.
+  // Formatos da chave: celular '+5527999999999' · CPF/CNPJ só números · e-mail · chave aleatória como aparece no banco.
+  const PIX_CHAVE = '';
+  const PIX_NOME = 'KOPIART';                // nome de quem recebe (até 25 letras, sem acento)
+  const PIX_CIDADE = 'VITORIA';              // cidade de quem recebe (até 15 letras, sem acento)
+
   // Supabase: guarda cada pedido finalizado na tabela "pedidos"
   const SUPABASE_URL = 'https://kxhofikcevvcqcdmeamc.supabase.co';
   const SUPABASE_CHAVE = 'sb_publishable_Sv45af-pEaeYTmOtTEVErQ_lg5G6K2N';
-  let sb = null;
-  try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE); } catch (e) {}
-  let ultimoSalvo = '';
-  function salvarPedido(nf) {
-    const cod = codigo();
-    if (!sb || ultimoSalvo === cod) return;
-    ultimoSalvo = cod;
-    sb.from('pedidos').insert({codigo: cod, qtd, folhas: nf, valor: preco(nf) || null})
-      .then(r => { if (r.error) { ultimoSalvo = ''; console.warn('Supabase:', r.error.message); } }, () => { ultimoSalvo = ''; });
-  }
+
+  const ARQUIVO_TEMAS = 'temas.csv';         // lista do catálogo (Excel salvo como CSV, uma coluna "tema")
+  const SERIES = ['Berçário', 'Maternal I', 'Maternal II', 'Jardim I', 'Jardim II', 'Pré I', 'Pré II',
+    '1º ano', '2º ano', '3º ano', '4º ano', '5º ano', '6º ano', '7º ano', '8º ano', '9º ano',
+    '1ª série EM', '2ª série EM', '3ª série EM'];
+
   const PRECOS = {1: 14.90, 2: 24.90, 3: 29.90, 4: 39.90, 5: 49.90, 6: 57.90}; // valor do kit pelo número de folhas
   const FOLHA_EXTRA = 9.90;     // acima da maior quantidade da tabela, cada folha a mais soma este valor
   function preco(nf) {
@@ -153,22 +235,34 @@ figcaption b{color:var(--ink)}
     const max = Math.max(...Object.keys(PRECOS).map(Number));
     return nf > max ? Math.round((PRECOS[max] + (nf - max) * FOLHA_EXTRA) * 100) / 100 : 0;
   }
-  const EXEMPLO = {G: 2, M: 10, P: 4, L: 20, PP: 0}; // kit que aparece ao abrir (exemplo do PRD)
+  const EXEMPLO = {G: 2, M: 6, P: 6, L: 4, PP: 4}; // kit que aparece ao abrir pela primeira vez
 
   const {TIPOS, POR_ID, AREA, analisar} = Encaixe;
   const cm = v => (v / 1000).toLocaleString('pt-BR', {maximumFractionDigits: 2});
   const $ = id => document.getElementById(id);
   const real = v => v.toLocaleString('pt-BR', {style: 'currency', currency: 'BRL'});
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const zero = () => Object.fromEntries(TIPOS.map(t => [t.id, 0]));
+  const novoKit = q => ({aluno: '', serie: '', turma: '', tema: '', qtd: q || zero()});
+  const somaQtd = q => TIPOS.reduce((s, t) => s + (q[t.id] | 0), 0);
+  const codigoDe = q => TIPOS.filter(t => q[t.id]).map(t => t.id + q[t.id]).join('-');
 
-  let qtd = Object.fromEntries(TIPOS.map(t => [t.id, 0]));
+  let sb = null;
+  try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE); } catch (e) {}
+
+  let kits = [novoKit()], ativo = 0;
+  let qtd = kits[0].qtd;
+  let temas = null;            // null = carregando; [] = falhou/vazio
   const hist = [];
-  let res;
+  let res, todos = [];
+
+  $('series').innerHTML = SERIES.map(s => `<option value="${esc(s)}">`).join('');
 
   // ----- lista de tamanhos -----
   const maxW = Math.max(...TIPOS.map(t => t.w));
   $('tipos').innerHTML = TIPOS.map(t => `
     <div class="tipo">
-      <div class="amostra"><span style="width:${Math.round(t.w / maxW * 60)}px;height:${Math.round(t.h / maxW * 60)}px;background:var(--${t.id})">${t.id === 'L' ? 'L' : t.id}</span></div>
+      <div class="amostra"><span style="width:${Math.round(t.w / maxW * 60)}px;height:${Math.round(t.h / maxW * 60)}px;background:var(--${t.id})">${t.id}</span></div>
       <div><b>${t.nome}</b><small>${cm(t.w)} × ${cm(t.h)} cm · ${t.uso}</small></div>
       <div class="passo">
         <button type="button" data-d="-1" data-t="${t.id}" aria-label="Menos ${t.nome}">−</button>
@@ -179,9 +273,9 @@ figcaption b{color:var(--ink)}
     </div>`).join('');
 
   function mudar(novo) {
-    hist.push({...qtd});
+    hist.push({k: ativo, q: {...qtd}});
     if (hist.length > 50) hist.shift();
-    qtd = novo;
+    kits[ativo].qtd = qtd = novo;
     atualizar();
   }
 
@@ -198,18 +292,111 @@ figcaption b{color:var(--ink)}
     const n = Math.min(999, Math.max(0, parseInt(e.target.value, 10) || 0));
     mudar({...qtd, [id]: n});
   });
-  $('desfazer').onclick = () => { if (hist.length) { qtd = hist.pop(); atualizar(); } };
-  $('limpar').onclick = () => mudar(Object.fromEntries(TIPOS.map(t => [t.id, 0])));
+  $('desfazer').onclick = () => {
+    const h = hist.pop();
+    if (!h || !kits[h.k]) { atualizar(); return; }
+    kits[h.k].qtd = h.q;
+    if (h.k !== ativo) trocarKit(h.k); else { qtd = h.q; atualizar(); }
+  };
+  $('limpar').onclick = () => mudar(zero());
+
+  // ----- kits (um por filho) -----
+  function nomeAba(k, i) { return k.aluno.trim() ? k.aluno.trim().split(/\s+/)[0] : 'Kit ' + (i + 1); }
+  function renderAbas() {
+    $('abas').innerHTML = kits.map((k, i) => `<button type="button" class="aba" role="tab" data-k="${i}" aria-selected="${i === ativo}">
+        <i class="${faltas(i).length ? '' : 'ok'}" aria-hidden="true"></i><span>${esc(nomeAba(k, i))}</span></button>`).join('') +
+      `<button type="button" class="aba nova" id="novoKit">+ Kit para outro filho</button>`;
+    $('remover').hidden = kits.length < 2;
+  }
+  $('abas').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.id === 'novoKit') {
+      kits.push(novoKit());
+      trocarKit(kits.length - 1);
+      $('aluno').focus();
+      return;
+    }
+    trocarKit(Number(b.dataset.k));
+  });
+  $('remover').onclick = () => {
+    if (kits.length < 2) return;
+    const nome = kits[ativo].aluno.trim() || 'Kit ' + (ativo + 1);
+    if (!confirm(`Remover o kit de ${nome}?`)) return;
+    kits.splice(ativo, 1);
+    hist.length = 0;
+    trocarKit(Math.max(0, ativo - 1));
+  };
+  function trocarKit(i) {
+    ativo = Math.min(Math.max(0, i), kits.length - 1);
+    qtd = kits[ativo].qtd;
+    preencherDados();
+    atualizar();
+  }
+
+  // ----- dados do aluno -----
+  function preencherDados() {
+    const k = kits[ativo];
+    $('aluno').value = k.aluno; $('serie').value = k.serie; $('turma').value = k.turma;
+    renderTemas();
+    for (const c of ['aluno', 'serie', 'turma', 'tema']) $('f-' + c).classList.remove('erro');
+  }
+  for (const c of ['aluno', 'serie', 'turma']) {
+    $(c).addEventListener('input', () => { kits[ativo][c] = $(c).value; $('f-' + c).classList.remove('erro'); atualizar(); });
+  }
+  $('tema').addEventListener('change', () => { kits[ativo].tema = $('tema').value; $('f-tema').classList.remove('erro'); atualizar(); });
+
+  function renderTemas() {
+    const sel = $('tema'), atual = kits[ativo].tema;
+    if (temas === null) { sel.innerHTML = '<option value="">Carregando o catálogo…</option>'; return; }
+    if (!temas.length) {
+      sel.innerHTML = '<option value="">Catálogo indisponível</option>';
+      $('temaDica').textContent = 'Não foi possível carregar a lista de temas. Tente recarregar a página.';
+      return;
+    }
+    const valido = temas.includes(atual);
+    sel.innerHTML = '<option value="">Escolha o tema do catálogo</option>' +
+      temas.map(t => `<option${t === atual ? ' selected' : ''}>${esc(t)}</option>`).join('');
+    if (atual && !valido) kits[ativo].tema = '';
+    $('temaDica').textContent = 'Escolha o mesmo nome que aparece no catálogo.';
+  }
+
+  // Lê o CSV exportado do Excel (aceita ; ou , e acentos em UTF-8 ou no padrão do Windows).
+  async function carregarTemas() {
+    try {
+      const r = await fetch(ARQUIVO_TEMAS, {cache: 'no-store'});
+      if (!r.ok) throw new Error(r.status);
+      const buf = await r.arrayBuffer();
+      let txt;
+      try { txt = new TextDecoder('utf-8', {fatal: true}).decode(buf); } catch (e) { txt = new TextDecoder('windows-1252').decode(buf); }
+      const linhas = txt.replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const sep = (linhas[0] || '').includes(';') ? ';' : ',';
+      const cel = l => l.split(sep).map(c => c.trim().replace(/^"(.*)"$/, '$1').replace(/""/g, '"').trim());
+      let col = 0, ini = 0;
+      const cab = cel(linhas[0] || '').map(c => c.toLowerCase());
+      const achou = cab.findIndex(c => ['tema', 'temas', 'nome', 'nome do tema'].includes(c));
+      if (achou >= 0) { col = achou; ini = 1; }
+      const vistos = new Set();
+      temas = [];
+      for (const l of linhas.slice(ini)) {
+        const t = cel(l)[col];
+        if (t && !vistos.has(t.toLowerCase())) { vistos.add(t.toLowerCase()); temas.push(t); }
+      }
+      temas.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    } catch (e) { temas = []; }
+    renderTemas();
+    atualizar();
+  }
 
   // ----- desenho da folha A4 (210 x 297 mm), área útil a partir de 11,69 / 21,08 mm -----
   const OX = 1169, OY = 2108;
   function folhaSVG(itens) {
     const marca = 'stroke="#1b1b1b" stroke-width="100" fill="none"';
     const etq = itens.map(it => {
-      const t = POR_ID[it.id], r = it.id === 'L' ? 80 : 250;
+      const r = it.id === 'L' ? 80 : 250;
       const fs = Math.min(it.w, it.h) * 0.42;
       return `<rect x="${OX + it.x}" y="${OY + it.y}" width="${it.w}" height="${it.h}" rx="${r}" fill="var(--${it.id})"/>` +
-        `<text x="${OX + it.x + it.w / 2}" y="${OY + it.y + it.h / 2}" font-size="${fs}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,sans-serif" font-weight="700">${t.id}</text>`;
+        `<text x="${OX + it.x + it.w / 2}" y="${OY + it.y + it.h / 2}" font-size="${fs}" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Montserrat,sans-serif" font-weight="700">${it.id}</text>`;
     }).join('');
     return `<svg viewBox="0 0 21000 29700" role="img" aria-label="Folha com ${itens.length} etiquetas">
       <rect width="21000" height="29700" fill="var(--folha)"/>
@@ -220,11 +407,24 @@ figcaption b{color:var(--ink)}
       ${etq}</svg>`;
   }
 
-  function nomes(id, n) { const t = POR_ID[id]; return `${n} ${n === 1 ? t.nome.toLowerCase() : (t.id === 'L' ? 'de lápis' : t.nome.toLowerCase().replace(/a$/, 'as').replace(/e$/, 'es').replace(/i$/, 'is'))}`; }
+  function nomes(id, n) { const t = POR_ID[id]; return `${n} ${n === 1 ? t.nome.toLowerCase() : (t.id === 'L' ? 'de lápis' : t.nome.toLowerCase() + 's')}`; }
+
+  // O que falta em cada kit para poder fechar o pedido.
+  function faltas(i) {
+    const k = kits[i], r = todos[i] || analisar(k.qtd), f = [];
+    if (!k.aluno.trim()) f.push(['aluno', 'o nome do aluno']);
+    if (!k.serie.trim()) f.push(['serie', 'a série']);
+    if (!k.turma.trim()) f.push(['turma', 'a turma']);
+    if (!k.tema) f.push(['tema', 'o tema']);
+    if (!somaQtd(k.qtd)) f.push(['tipos', 'escolher as etiquetas']);
+    else if (!r.completo) f.push(['tipos', 'completar a folha']);
+    return f;
+  }
 
   function atualizar() {
-    res = analisar(qtd);
-    const total = TIPOS.reduce((s, t) => s + qtd[t.id], 0);
+    todos = kits.map(k => analisar(k.qtd));
+    res = todos[ativo];
+    const total = somaQtd(qtd);
     const nf = res.folhas.length;
 
     for (const t of TIPOS) {
@@ -234,6 +434,10 @@ figcaption b{color:var(--ink)}
       c.hidden = !k;
       c.textContent = `+${k} · ${k === 1 ? 'ainda cabe 1' : 'ainda cabem ' + k}`;
     }
+
+    renderAbas();
+    const nomeKit = kits[ativo].aluno.trim();
+    $('tituloFolhas').textContent = nomeKit ? `Folhas de ${nomeKit.split(/\s+/)[0]}` : `Folhas do kit ${ativo + 1}`;
 
     // folhas
     const lista = nf ? res.folhas : [[]];
@@ -246,59 +450,169 @@ figcaption b{color:var(--ink)}
     if (!total) {
       av.innerHTML = '<strong>Comece escolhendo as etiquetas</strong>Os botões verdes mostram quantas de cada tamanho cabem numa folha.';
     } else if (res.completo) {
-      av.innerHTML = `<strong>Kit completo: ${nf} ${nf === 1 ? 'folha' : 'folhas'}</strong>Não sobra espaço para nenhuma etiqueta. Pode finalizar o pedido.`;
+      av.innerHTML = `<strong>Folhas completas: ${nf} ${nf === 1 ? 'folha' : 'folhas'} · ${real(preco(nf))}</strong>Não sobra espaço para nenhuma etiqueta.`;
     } else {
       const op = TIPOS.filter(t => res.sugestoes[t.id]).map(t => nomes(t.id, res.sugestoes[t.id]));
       av.innerHTML = `<strong>Ainda tem espaço ${nf > 1 ? 'nas suas ' + nf + ' folhas' : 'na sua folha'}</strong>Para completar, adicione por exemplo ${op.slice(0, -1).join(', ')}${op.length > 1 ? ' ou ' : ''}${op[op.length - 1]}. Você pode misturar tamanhos.`;
     }
 
-    // barra
-    $('resumo').textContent = `${total} etiquetas · ${nf} ${nf === 1 ? 'folha' : 'folhas'}`;
-    $('valor').textContent = preco(nf) ? 'Valor: ' + real(preco(nf)) + (res.completo ? '' : ' (complete a folha)') : 'Valor: a partir de ' + real(PRECOS[1]);
-    $('finalizar').disabled = !res.completo;
-    $('finalizar').textContent = res.completo ? 'Finalizar pedido' : 'Complete a folha';
+    // barra com o total do pedido
+    const folhasTot = todos.reduce((s, r) => s + r.folhas.length, 0);
+    const valorTot = todos.reduce((s, r) => s + preco(r.folhas.length), 0);
+    $('resumo').textContent = `${kits.length} ${kits.length === 1 ? 'kit' : 'kits'} · ${folhasTot} ${folhasTot === 1 ? 'folha' : 'folhas'}`;
+    const pend = kits.map((k, i) => [i, faltas(i)]).find(([, f]) => f.length);
+    $('valor').textContent = (valorTot ? 'Total: ' + real(valorTot) : 'Total: a partir de ' + real(PRECOS[1])) +
+      (pend ? ` · ${kits.length > 1 ? nomeAba(kits[pend[0]], pend[0]) + ': ' : ''}falta ${pend[1][0][1]}` : '');
     $('desfazer').disabled = !hist.length;
 
     const cod = $('codigo');
-    if (document.activeElement !== cod) cod.value = codigo();
+    if (document.activeElement !== cod) cod.value = codigoDe(qtd);
 
-    try { localStorage.setItem('kit-etiquetas', JSON.stringify(qtd)); } catch (e) {}
+    salvarLocal();
+  }
+
+  function salvarLocal() {
+    try { localStorage.setItem('kit-etiquetas-v2', JSON.stringify({kits, ativo})); } catch (e) {}
+  }
+
+  // ----- Pix (BR Code "copia e cola") -----
+  const campo = (id, v) => id + String(v.length).padStart(2, '0') + v;
+  const limpo = (s, n) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 .-]/g, '').trim().toUpperCase().slice(0, n);
+  function crc16(s) {
+    let c = 0xFFFF;
+    for (const b of new TextEncoder().encode(s)) {
+      c ^= b << 8;
+      for (let i = 0; i < 8; i++) c = c & 0x8000 ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF;
+    }
+    return c.toString(16).toUpperCase().padStart(4, '0');
+  }
+  function codigoPix(valor, txid) {
+    const s = campo('00', '01') +
+      campo('26', campo('00', 'br.gov.bcb.pix') + campo('01', PIX_CHAVE.trim())) +
+      campo('52', '0000') + campo('53', '986') +
+      (valor > 0 ? campo('54', valor.toFixed(2)) : '') +
+      campo('58', 'BR') + campo('59', limpo(PIX_NOME, 25) || 'RECEBEDOR') + campo('60', limpo(PIX_CIDADE, 15) || 'BRASIL') +
+      campo('62', campo('05', txid.replace(/[^A-Za-z0-9]/g, '').slice(0, 25) || '***')) + '6304';
+    return s + crc16(s);
+  }
+  function qrSVG(txt) {
+    const q = qrcode(0, 'M');
+    q.addData(txt);
+    q.make();
+    return q.createSvgTag({cellSize: 4, margin: 2, scalable: true});
   }
 
   // ----- finalizar -----
-  function codigo() { return TIPOS.filter(t => qtd[t.id]).map(t => t.id + qtd[t.id]).join('-'); }
-  function mensagem() {
-    const nf = res.folhas.length, total = TIPOS.reduce((s, t) => s + qtd[t.id], 0);
-    return ['Olá! Quero este kit de etiquetas escolares:',
-      ...TIPOS.filter(t => qtd[t.id]).map(t => `- ${qtd[t.id]} ${t.nome} (${cm(t.w)} x ${cm(t.h)} cm)`),
-      `Total: ${total} etiquetas em ${nf} ${nf === 1 ? 'folha' : 'folhas'}` + (preco(nf) ? ` · ${real(preco(nf))}` : ''),
-      `Código do kit: ${codigo()}`,
-      '',
-      `Arquivo de corte (para a gráfica): ${LINK_PAGINA}#kit-${codigo()}`].join('\n');
+  let pedido = null; // {numero, assinatura}
+  function assinatura() { return JSON.stringify(kits.map(k => [k.aluno, k.serie, k.turma, k.tema, codigoDe(k.qtd)])); }
+  function numeroNovo() {
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    const sorte = Math.random().toString(36).slice(2, 5).toUpperCase().replace(/[^A-Z0-9]/g, 'X');
+    return `KP${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}${p(d.getHours())}${p(d.getMinutes())}${sorte}`;
   }
+  function detalhes() {
+    return kits.map((k, i) => {
+      const r = todos[i], nf = r.folhas.length;
+      return {aluno: k.aluno.trim(), serie: k.serie.trim(), turma: k.turma.trim(), tema: k.tema,
+        codigo: codigoDe(k.qtd), qtd: k.qtd, etiquetas: somaQtd(k.qtd), folhas: nf, valor: preco(nf)};
+    });
+  }
+  function totalPedido() { return Math.round(detalhes().reduce((s, d) => s + d.valor, 0) * 100) / 100; }
+
+  function mensagem() {
+    const ds = detalhes(), tot = totalPedido();
+    const linhas = [`Olá! Quero fazer o pedido nº ${pedido.numero} de etiquetas escolares:`, ''];
+    ds.forEach((d, i) => {
+      linhas.push(`*Kit ${i + 1}: ${d.aluno}*`,
+        `Série/turma: ${d.serie} · ${d.turma}`,
+        `Tema: ${d.tema}`,
+        ...TIPOS.filter(t => d.qtd[t.id]).map(t => `- ${d.qtd[t.id]} ${t.nome} (${cm(t.w)} x ${cm(t.h)} cm)`),
+        `${d.etiquetas} etiquetas em ${d.folhas} ${d.folhas === 1 ? 'folha' : 'folhas'} · ${real(d.valor)}`,
+        `Código do kit: ${d.codigo}`,
+        `Arquivo de corte: ${LINK_PAGINA}#kit-${d.codigo}`, '');
+    });
+    linhas.push(`*Total: ${real(tot)}*`);
+    linhas.push(PIX_CHAVE.trim() ? 'Pagamento: Pix (segue o comprovante).' : 'Pagamento: combinar.');
+    return linhas.join('\n');
+  }
+
+  function irPara(i, campoId) {
+    if (i !== ativo) trocarKit(i);
+    if (campoId === 'tipos') { $('aviso').scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+    $('f-' + campoId).classList.add('erro');
+    $(campoId).focus();
+    $(campoId).scrollIntoView({block: 'center'});
+  }
+
   $('finalizar').onclick = () => {
-    if (!res.completo) return;
-    const nf = res.folhas.length;
-    $('fimLista').innerHTML = TIPOS.filter(t => qtd[t.id]).map(t => `<li>${qtd[t.id]} × ${t.nome} <small>(${cm(t.w)} × ${cm(t.h)} cm)</small></li>`).join('');
-    $('fimTotal').textContent = `${TIPOS.reduce((s, t) => s + qtd[t.id], 0)} etiquetas em ${nf} ${nf === 1 ? 'folha' : 'folhas'}` + (preco(nf) ? ' · ' + real(preco(nf)) : ' · valor a combinar');
-    $('fimCod').textContent = codigo();
+    atualizar();
+    for (let i = 0; i < kits.length; i++) {
+      const f = faltas(i);
+      if (f.length) {
+        const nome = kits.length > 1 ? ` no ${nomeAba(kits[i], i) === 'Kit ' + (i + 1) ? 'kit ' + (i + 1) : 'kit de ' + nomeAba(kits[i], i)}` : '';
+        irPara(i, f[0][0]);
+        const av = $('aviso');
+        av.classList.remove('ok');
+        av.innerHTML = `<strong>Falta ${f.map(x => x[1]).join(', ')}${nome}</strong>Complete e toque em Finalizar pedido de novo.`;
+        return;
+      }
+    }
+    const ass = assinatura();
+    if (!pedido || pedido.assinatura !== ass) pedido = {numero: numeroNovo(), assinatura: ass, salvo: false};
+
+    const ds = detalhes(), tot = totalPedido();
+    $('fimNum').textContent = pedido.numero;
+    $('fimLista').innerHTML = ds.map((d, i) => `<li><span>${real(d.valor)}</span><b>Kit ${i + 1}: ${esc(d.aluno)}</b><br>
+      ${esc(d.serie)} · Turma ${esc(d.turma)} · Tema: ${esc(d.tema)}<br>
+      ${TIPOS.filter(t => d.qtd[t.id]).map(t => nomes(t.id, d.qtd[t.id])).join(', ')} · ${d.folhas} ${d.folhas === 1 ? 'folha' : 'folhas'}</li>`).join('');
+    $('fimTotal').textContent = real(tot);
+
+    const temPix = !!PIX_CHAVE.trim();
+    $('pixBox').hidden = !temPix;
+    $('pixFalta').hidden = temPix;
+    if (temPix) {
+      const cod = codigoPix(tot, pedido.numero);
+      $('pixCod').value = cod;
+      try { $('pixQr').innerHTML = qrSVG(cod); } catch (e) { $('pixQr').textContent = 'Use o código copia e cola abaixo.'; }
+      $('pixPara').textContent = `Recebedor: ${limpo(PIX_NOME, 25)} · Valor: ${real(tot)}`;
+    }
     $('whats').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(mensagem())}`;
-    salvarPedido(nf);
     $('copiado').textContent = '';
     $('fim').hidden = false;
-    $('whats').focus();
+    $('fimTit').focus();
   };
+  $('fimTit').tabIndex = -1;
+
+  async function copiarTexto(txt, ok) {
+    try { await navigator.clipboard.writeText(txt); $('copiado').textContent = ok; }
+    catch (e) { $('copiado').textContent = 'Não deu para copiar automaticamente. Selecione o texto e copie.'; }
+  }
+  $('copiarPix').onclick = () => { $('pixCod').select(); copiarTexto($('pixCod').value, 'Código Pix copiado. Cole no app do banco, em Pix copia e cola.'); };
+  $('copiar').onclick = () => copiarTexto(mensagem(), 'Pedido copiado.');
   $('voltar').onclick = () => { $('fim').hidden = true; $('finalizar').focus(); };
   $('fim').addEventListener('click', e => { if (e.target.id === 'fim') $('fim').hidden = true; });
   addEventListener('keydown', e => { if (e.key === 'Escape') $('fim').hidden = true; });
-  $('copiar').onclick = async () => {
-    try { await navigator.clipboard.writeText(mensagem()); $('copiado').textContent = 'Pedido copiado.'; }
-    catch (e) { $('copiado').textContent = 'Não deu para copiar automaticamente.'; }
-  };
+
+  // Grava o pedido no Supabase quando a pessoa envia pelo WhatsApp (uma vez por número de pedido).
+  $('whats').addEventListener('click', () => {
+    if (!sb || !pedido || pedido.salvo) return;
+    pedido.salvo = true;
+    const ds = detalhes(), tot = totalPedido(), q = zero();
+    for (const d of ds) for (const t of TIPOS) q[t.id] += d.qtd[t.id] | 0;
+    sb.from('pedidos').insert({
+      numero: pedido.numero,
+      codigo: ds.map(d => d.codigo).join(' | '),
+      qtd: q,
+      folhas: ds.reduce((s, d) => s + d.folhas, 0),
+      valor: tot,
+      total: tot,
+      kits: ds
+    }).then(r => { if (r.error) { pedido.salvo = false; console.warn('Supabase:', r.error.message); } }, () => { pedido.salvo = false; });
+  });
 
   // ----- área da gráfica: código do kit e arquivo de corte -----
   function lerCodigo(txt) {
-    const q = Object.fromEntries(TIPOS.map(t => [t.id, 0]));
+    const q = zero();
     const partes = txt.toUpperCase().replace(/\s+/g, '').split(/[-,;]+/).filter(Boolean);
     if (!partes.length) return null;
     for (const p of partes) {
@@ -322,8 +636,9 @@ figcaption b{color:var(--ink)}
   $('baixar').onclick = async () => {
     const msg = $('msgCorte');
     if (!res.folhas.length) { msg.textContent = 'Adicione etiquetas primeiro.'; return; }
-    const nome = `kit_${codigo()}.zip`;
-    const blob = new Blob([ArquivoCorte.zipDoKit(codigo(), res.folhas)], {type: 'application/zip'});
+    const cod = codigoDe(qtd);
+    const nome = `kit_${cod}.zip`;
+    const blob = new Blob([ArquivoCorte.zipDoKit(cod, res.folhas)], {type: 'application/zip'});
     const aviso = res.completo ? '' : ' Atenção: as folhas ainda não estão completas.';
     if (downloads) {
       try { await downloads.save({filename: nome, data: blob}); msg.textContent = 'Arquivo salvo: ' + nome + '.' + aviso; }
@@ -337,7 +652,7 @@ figcaption b{color:var(--ink)}
     msg.textContent = 'Baixando ' + nome + '.' + aviso;
   };
 
-  // ----- início: retoma o kit salvo ou o exemplo -----
+  // ----- início: link da gráfica, pedido salvo ou exemplo -----
   // Link do pedido: ...#kit-G2-M6-P4-L12-PP1 abre o kit pronto na área da gráfica.
   function kitDoLink() {
     const m = /^#kit-([A-Za-z0-9-]+)$/.exec(location.hash);
@@ -345,21 +660,35 @@ figcaption b{color:var(--ink)}
   }
   function abrirPedido() {
     $('grafica').open = true;
-    $('msgCorte').textContent = 'Pedido aberto pelo link. Toque em "Baixar arquivo de corte".';
+    $('msgCorte').textContent = 'Kit aberto pelo link. Toque em "Baixar arquivo de corte".';
     $('grafica').scrollIntoView({block: 'center'});
   }
   addEventListener('hashchange', () => { const q = kitDoLink(); if (q) { mudar(q); abrirPedido(); } });
 
+  function normalizarKit(k) {
+    const q = zero(), src = (k && k.qtd) || {};
+    for (const t of TIPOS) q[t.id] = Math.max(0, Math.min(999, src[t.id] | 0));
+    return {aluno: String(k && k.aluno || ''), serie: String(k && k.serie || ''), turma: String(k && k.turma || ''), tema: String(k && k.tema || ''), qtd: q};
+  }
+
   function iniciar(d) {
     const doLink = kitDoLink();
-    if (doLink) { qtd = doLink; atualizar(); abrirPedido(); return; }
-    let salvo = d && d.qtd;
-    if (!salvo) try { salvo = JSON.parse(localStorage.getItem('kit-etiquetas')); } catch (e) {}
-    qtd = Object.fromEntries(TIPOS.map(t => [t.id, Math.max(0, (salvo || EXEMPLO)[t.id] | 0)]));
-    atualizar();
+    if (doLink) {
+      kits = [novoKit(doLink)]; ativo = 0; qtd = kits[0].qtd;
+      preencherDados(); atualizar(); abrirPedido();
+    } else {
+      let salvo = d && d.kits ? d : null;
+      if (!salvo) try { salvo = JSON.parse(localStorage.getItem('kit-etiquetas-v2')); } catch (e) {}
+      if (!salvo) try { const q = JSON.parse(localStorage.getItem('kit-etiquetas')); if (q) salvo = {kits: [{qtd: q}], ativo: 0}; } catch (e) {}
+      kits = salvo && Array.isArray(salvo.kits) && salvo.kits.length ? salvo.kits.slice(0, 20).map(normalizarKit) : [novoKit({...zero(), ...EXEMPLO})];
+      ativo = Math.min(Math.max(0, salvo && salvo.ativo | 0), kits.length - 1);
+      qtd = kits[ativo].qtd;
+      preencherDados(); atualizar();
+    }
+    carregarTemas();
   }
   const hot = window.claude && window.claude.hot;
-  if (hot) { hot.snapshot(() => ({qtd})); hot.ready ? hot.ready(iniciar) : iniciar(hot.data || {}); }
+  if (hot) { hot.snapshot(() => ({kits, ativo})); hot.ready ? hot.ready(iniciar) : iniciar(hot.data || {}); }
   else iniciar({});
 }
 </script>
