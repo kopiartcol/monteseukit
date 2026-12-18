@@ -207,7 +207,27 @@ figcaption b{color:var(--ink)}
 <script src="packer.js"></script>
 <script src="dxf.js"></script>
 <script>
-{
+// Garante que os arquivos de apoio carregaram antes de montar a página
+// (se algum ambiente pular as tags acima, eles são carregados de novo aqui).
+function carregarScript(src) {
+  return new Promise((ok, erro) => {
+    const s = document.createElement('script');
+    s.src = src; s.onload = ok; s.onerror = erro;
+    document.head.appendChild(s);
+  });
+}
+(async () => {
+  if (!window.Encaixe) await carregarScript('packer.js').catch(() => {});
+  if (!window.ArquivoCorte) await carregarScript('dxf.js').catch(() => {});
+  if (typeof window.qrcode !== 'function') await carregarScript('qrcode.js').catch(() => {});
+  if (!window.Encaixe) {
+    document.getElementById('aviso').innerHTML = '<strong>Não foi possível carregar a página</strong>Verifique a internet e recarregue.';
+    return;
+  }
+  app();
+})();
+
+function app() {
   // ===== Configurações da gráfica =====
   const LINK_PAGINA = 'https://kopiartmonteseukit.vercel.app'; // endereço do site
   const WHATSAPP = '5527998242632';          // número com DDI e DDD, só dígitos. Vazio = a pessoa escolhe o contato.
@@ -216,7 +236,7 @@ figcaption b{color:var(--ink)}
   // Formatos da chave: celular '+5527999999999' · CPF/CNPJ só números · e-mail · chave aleatória como aparece no banco.
   const PIX_CHAVE = 'kopiartcol@gmail.com';
   const PIX_NOME = 'MARCELO S DE CARVALHO';  // Marcelo Simoura de Carvalho, abreviado (o Pix aceita até 25 letras)
-  const PIX_CIDADE = 'VITORIA';              // cidade de quem recebe (até 15 letras, sem acento)
+  const PIX_CIDADE = 'COLATINA';             // cidade de quem recebe (até 15 letras, sem acento)
 
   // Supabase: guarda cada pedido finalizado na tabela "pedidos"
   const SUPABASE_URL = 'https://kxhofikcevvcqcdmeamc.supabase.co';
