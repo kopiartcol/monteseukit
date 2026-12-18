@@ -144,5 +144,5 @@
   }
 
   const api = { AREA, GAP, TIPOS, POR_ID, montar, cabemMais, analisar };
-  if (typeof module !== 'undefined') module.exports = api; else root.Encaixe = api;
-})(this);
+  root.Encaixe = api; if (typeof module !== 'undefined' && module && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));

@@ -84,5 +84,5 @@
   }
 
   const api = { dxfFolha, zip, zipDoKit, RAIO, ORIGEM };
-  if (typeof module !== 'undefined') module.exports = api; else root.ArquivoCorte = api;
-})(this);
+  root.ArquivoCorte = api; if (typeof module !== 'undefined' && module && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : this));
